@@ -235,10 +235,11 @@ class LLM:
                     payload = json.loads(resp.read().decode("utf-8", "replace"))
                 content = payload["choices"][0]["message"]["content"]
                 usage = payload.get("usage") or {}
-                dbg("← %d 字符 · %.1fs · token in/out %s/%s" % (
-                    len(content), time.time() - t0,
-                    usage.get("prompt_tokens", "?"), usage.get("completion_tokens", "?")),
-                    "ok")
+                tok = ""
+                if usage.get("prompt_tokens") is not None:
+                    tok = " · token in/out %s/%s" % (
+                        usage.get("prompt_tokens"), usage.get("completion_tokens", "?"))
+                dbg("← %d 字符 · %.1fs%s" % (len(content), time.time() - t0, tok), "ok")
                 return content
             except urllib.error.HTTPError as exc:
                 detail = exc.read().decode("utf-8", "replace")[:400]

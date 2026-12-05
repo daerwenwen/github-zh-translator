@@ -283,10 +283,10 @@
 <div class="app">
   <header class="top">
     <div class="brand">
-      <div class="mark">CZ</div>
+      <div class="mark">ZH</div>
       <div>
-        <h1>代码中文化</h1>
-        <p>github-zh-translator · 文档译成中文 · 代码原样保留 · 每个文件一句话说明</p>
+        <h1>github-zh-translator</h1>
+        <p>文档译成中文 · 代码原样保留 · 每个文件一句话说明</p>
       </div>
     </div>
     <div class="top-right" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
@@ -389,7 +389,7 @@
             <button id="btnDebugClear">清空</button>
             <button id="btnDebugCopy">复制</button>
           </div>
-          <div class="debug-body" id="debugBody"><div class="dline"><span class="dm" style="color:#6d675d">等待日志…</span></div></div>
+          <div class="debug-body" id="debugBody"><div class="dline ph"><span class="dm" style="color:#6d675d">等待日志…</span></div></div>
         </div>
         <div class="actions hidden" id="actions">
           <button class="btn small" id="btnReveal">打开输出目录</button>
@@ -753,6 +753,11 @@
     $('#sCalls').textContent = sum.calls;
     $('#sSkip').textContent = sum.skipped || 0;
     $('#sFail').textContent = sum.failedUnits;
+    document.querySelectorAll('#log .stage .spinner').forEach((sp) => {
+      const d = document.createElement('span');
+      d.className = 'dot ok';
+      sp.replaceWith(d);
+    });
     stageLine('输出在 ' + sum.out, true);
     if(sum.failedUnits){
       const warn = document.createElement('div');
@@ -791,7 +796,7 @@
   function debugLine(line){
     if(!line) return;
     const body = $('#debugBody');
-    if(body.firstChild && body.firstChild.textContent.indexOf('等待日志') >= 0) body.innerHTML = '';
+    if(body.firstChild && body.firstChild.classList && body.firstChild.classList.contains('ph')) body.innerHTML = '';
     const el = document.createElement('div');
     el.className = 'dline ' + (line.level || 'info');
     el.innerHTML = '<span class="dt">' + esc(line.t) + '</span><span class="dm">' + esc(line.msg) + '</span>';
@@ -803,7 +808,7 @@
   function replayDebug(lines){
     $('#debugBody').innerHTML = '';
     if(!lines || !lines.length){
-      $('#debugBody').innerHTML = '<div class="dline"><span class="dm" style="color:#6d675d">还没有日志。</span></div>';
+      $('#debugBody').innerHTML = '<div class="dline ph"><span class="dm" style="color:#6d675d">还没有日志。</span></div>';
       return;
     }
     lines.forEach(debugLine);
